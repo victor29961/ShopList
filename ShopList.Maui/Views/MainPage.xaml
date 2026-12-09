@@ -25,6 +25,18 @@
                         Padding="8,0">
                         <Grid
                             ColumnDefinitions="3*,*,AUTO">
+
+
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding 
+                                    Path=BindingContext.ShowItemDetailFormCommand,
+                                    Source={RelativeSource Mode=FinAncestor,
+                                    AncestorType={x:Type CollectionView}}}"
+                                    CommandParameter="{Binding}"/>
+                            </Grid.GestureRecognizers>
+
+
                             <Label
                                 Grid.Column="0"
                                 Text="{Binding Nombre}"
@@ -48,24 +60,19 @@
                         </Grid>
 
                     </Border>
-
                 </DataTemplate>
             </CollectionView.ItemTemplate>
+
         </CollectionView>
 
         <Button
-            Text="+"
-            Command="{Binding Path=ShowNewItemFromCommand}"
-            WidthRequest="56"
-            HeightRequest="56"
-            FontSize="24"
-            HorizontalOptions="End"
-            VerticalOptions="End"
-            Margin="16">
-            
-        </Button>
-        
+          Text="+"
+          Command="{Binding Path=ShowNewItemFromCommand}"
+          WidthRequest="56"
+          HeightRequest="56"
+          FontSize="24"
+          HorizontalOptions="End"
+          VerticalOptions="End"  
+          Margin="16"/>
     </Grid>
-    
-    
 </ContentPage>
