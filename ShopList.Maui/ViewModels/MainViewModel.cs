@@ -11,7 +11,7 @@ namespace ShopList.Maui.ViewModels
     {
         [ObservableProperty]
         //private ObservableCollection<ShopListItem> _items;
-        private ObservableCollection<ShopListItem> _items;
+        private ObservableCollection<ShopListItem> _items = new();
         public MainViewModel()
         {
             //Items = new ObservableCollection<ShopListItem>();
@@ -41,32 +41,26 @@ namespace ShopList.Maui.ViewModels
                    Comprado = false
                });*/
             var allItems = await AppSQLiteDatabase.GetAllAsync();
-            Items = new ObservableCollection<ShopListItem>();
-
+            Items = new ObservableCollection<ShopListItem>(allItems);
         }
 
         [RelayCommand]
         private async Task ShowItemDetailFormAnsyc(ShopListItem item)
         {
-            await Shell.Current.GoToAsync(
-                nameof(ItemDetailPage),
-                new Dictionary<string, object>
-                {
+            await Shell.Current.GoToAsync(nameof(ItemDetailPage), new Dictionary<string, object>
+            {
                     {"Item", item }
-                });
-
+            });
         }
 
         [RelayCommand]
         private async Task ShowNewItemFromAsync()
         {
-            await Shell.Current.GoToAsync(
-                nameof(EditShopListItem),
-                new Dictionary<string, object>
-                {
-                    { "Item", new ShopListItem() },
-                    {"ParentRefreshAction", RefreshAddedAsync }
-                });
+            await Shell.Current.GoToAsync(nameof(EditShopListItem), new Dictionary<string, object>
+            {
+                { "Item", new ShopListItem() },
+                {"ParentRefreshAction", RefreshAddedAsync }
+            });
         }
         public async Task RefreshAddedAsync(ShopListItem addedItem)
         {
@@ -74,8 +68,6 @@ namespace ShopList.Maui.ViewModels
             {
                 Items.Add(addedItem);
             }
-
         }
     }
 }
-//MainViewModel.cs

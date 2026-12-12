@@ -14,9 +14,6 @@ namespace ShopList.Maui.Data
          InitializeDatabaseAsync();
 
         }*/
-        
-
-
 
         public static async Task InitializeDatabaseAsync()
         {
@@ -74,8 +71,3 @@ namespace ShopList.Maui.Data
         }
     }
 }
-//            await query.ExecuteNonQueryAsync();
-/*AppSQLiteDatabase.cs
- EditShopListtItemViewsModel.cs
- ItemDetailViewModel.cs
- MainViewModel.cs*/
